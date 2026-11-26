@@ -1,4 +1,4 @@
-import fs from 'fs';
+﻿import fs from 'fs';
 import path from 'path';
 import http from 'http';
 import { spawn } from 'child_process';
@@ -49,15 +49,20 @@ class SimpleCDP {
 }
 
 async function generate() {
-  console.log('--- Generating WhatsApp Invitation Card from gallery-1.jpg ---');
+  console.log('--- Generating WhatsApp OG Preview Invitation Card with Champagne font ---');
 
   const galleryPath = path.join(ROOT, 'assets/images/gallery-1.jpg');
   if (!fs.existsSync(galleryPath)) {
     throw new Error('gallery-1.jpg does not exist at ' + galleryPath);
   }
 
+  const fontPath = path.join(ROOT, 'assets/fonts/Champagne.ttf');
+  if (!fs.existsSync(fontPath)) {
+    throw new Error('Champagne.ttf does not exist at ' + fontPath);
+  }
+
   const galleryBase64 = fs.readFileSync(galleryPath).toString('base64');
-  const imageSrc = `data:image/jpeg;base64,${galleryBase64}`;
+  const fontBase64 = fs.readFileSync(fontPath).toString('base64');
 
   const htmlContent = `<!DOCTYPE html>
 <html lang="en">
@@ -66,13 +71,21 @@ async function generate() {
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap');
 
+  @font-face {
+    font-family: 'Champagne';
+    src: url('data:font/ttf;base64,${fontBase64}') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   
   body {
     width: 1280px;
     height: 720px;
     overflow: hidden;
-    background: #170A15;
+    background: #150914;
     color: #FBF7EE;
     font-family: 'Montserrat', sans-serif;
     position: relative;
@@ -85,25 +98,25 @@ async function generate() {
   .card-container {
     width: 1280px;
     height: 720px;
-    background: radial-gradient(circle at 70% 50%, #2A1326 0%, #170916 65%, #0F050E 100%);
+    background: radial-gradient(circle at 72% 50%, #2F142B 0%, #170916 65%, #0B030A 100%);
     position: relative;
     display: flex;
-    padding: 38px 48px;
-    gap: 46px;
+    padding: 34px 44px;
+    gap: 42px;
     align-items: center;
     overflow: hidden;
   }
 
-  /* Decorative borders */
+  /* Ornate Dual Border Frame */
   .border-outer {
     position: absolute;
-    inset: 16px;
+    inset: 14px;
     border: 1px solid rgba(212, 175, 55, 0.45);
     pointer-events: none;
   }
   .border-inner {
     position: absolute;
-    inset: 22px;
+    inset: 20px;
     border: 1px solid rgba(212, 175, 55, 0.2);
     pointer-events: none;
   }
@@ -115,19 +128,19 @@ async function generate() {
     border-style: solid;
     pointer-events: none;
   }
-  .corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
-  .corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
-  .corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
-  .corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+  .corner-tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
 
-  /* Left Photo Arch */
+  /* Left Arch Photo Frame */
   .photo-frame {
-    width: 440px;
-    height: 615px;
+    width: 445px;
+    height: 625px;
     position: relative;
-    border-radius: 220px 220px 24px 24px;
+    border-radius: 222px 222px 24px 24px;
     overflow: hidden;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 0 1.5px rgba(212, 175, 55, 0.5);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 0 1.5px rgba(212, 175, 55, 0.55);
     flex-shrink: 0;
   }
   .photo-frame img {
@@ -140,12 +153,12 @@ async function generate() {
   .photo-glow {
     position: absolute;
     inset: 0;
-    box-shadow: inset 0 0 30px rgba(0,0,0,0.45);
+    box-shadow: inset 0 0 35px rgba(0,0,0,0.5);
     border-radius: inherit;
     pointer-events: none;
   }
 
-  /* Right Invitation Text */
+  /* Right Text Column */
   .text-column {
     flex: 1;
     display: flex;
@@ -153,48 +166,59 @@ async function generate() {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0 10px;
+    padding: 0 4px;
   }
 
   .cross {
-    font-size: 36px;
+    font-size: 32px;
     color: #E6C594;
     line-height: 1;
-    margin-bottom: 6px;
-    text-shadow: 0 0 16px rgba(230, 197, 148, 0.5);
+    margin-bottom: 5px;
+    text-shadow: 0 0 16px rgba(230, 197, 148, 0.55);
   }
 
   .eyebrow {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.32em;
+    letter-spacing: 0.34em;
     text-transform: uppercase;
     color: #E6C594;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
   }
 
-  .title-couple {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 56px;
-    font-weight: 600;
-    line-height: 1.05;
-    color: #FFFFFF;
-    letter-spacing: 0.02em;
-    margin-bottom: 4px;
+  /* Couple Title in Champagne Calligraphy */
+  .couple-title {
+    font-family: 'Champagne', 'Cormorant Garamond', serif;
+    font-size: 66px;
+    font-weight: normal;
+    line-height: 1.25;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 18px;
+    margin: 2px 0 0;
+    white-space: nowrap;
+    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.75));
   }
-  .ampersand {
-    font-style: italic;
-    font-weight: 400;
+  .couple-title .name {
+    background: linear-gradient(180deg, #FFFFFF 15%, #FAF2E6 65%, #EAD4B4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.04em;
+  }
+  .couple-title .amp {
+    font-family: 'Champagne', 'Cormorant Garamond', serif;
+    font-size: 56px;
     color: #E6C594;
-    margin: 0 10px;
-    font-size: 46px;
+    -webkit-text-fill-color: #E6C594;
+    text-shadow: 0 0 18px rgba(230, 197, 148, 0.6);
   }
 
   .divider-line {
-    width: 120px;
+    width: 150px;
     height: 1px;
     background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-    margin: 16px 0;
+    margin: 20px 0 18px;
   }
 
   .scripture {
@@ -202,41 +226,42 @@ async function generate() {
     font-style: italic;
     font-size: 19px;
     line-height: 1.4;
-    color: rgba(251, 247, 238, 0.88);
-    max-width: 530px;
-    margin-bottom: 20px;
+    color: rgba(251, 247, 238, 0.92);
+    max-width: 540px;
+    margin-bottom: 18px;
   }
 
   .details-box {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 16px;
-    padding: 16px 26px;
+    padding: 14px 28px;
     width: 100%;
-    max-width: 530px;
-    margin-bottom: 18px;
-    backdrop-filter: blur(6px);
+    max-width: 550px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(8px);
   }
 
   .event-date {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 600;
     color: #E6C594;
-    margin-bottom: 5px;
-    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
   }
 
   .event-venue {
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #FFFFFF;
   }
   .event-address {
     font-size: 12px;
-    color: rgba(251, 247, 238, 0.7);
+    color: rgba(251, 247, 238, 0.75);
     margin-top: 3px;
     letter-spacing: 0.03em;
   }
@@ -246,7 +271,7 @@ async function generate() {
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: #E6C594;
-    opacity: 0.9;
+    opacity: 0.92;
     font-weight: 600;
   }
 </style>
@@ -262,22 +287,27 @@ async function generate() {
 
     <!-- Left Arch Portrait -->
     <div class="photo-frame">
-      <img src="${imageSrc}" alt="Vasu & Mercy Havilah">
+      <img src="data:image/jpeg;base64,${galleryBase64}" alt="Vasu & Mercy Havilah">
       <div class="photo-glow"></div>
     </div>
 
     <!-- Right Content -->
     <div class="text-column">
-      <div class="cross">✝</div>
+      <div class="cross">&#10013;</div>
       <div class="eyebrow">Holy Matrimony Invitation</div>
-      <h1 class="title-couple">VASU <span class="ampersand">&amp;</span> MERCY HAVILAH</h1>
+      
+      <h1 class="couple-title">
+        <span class="name">Vasu</span>
+        <span class="amp">&amp;</span>
+        <span class="name">Mercy Havilah</span>
+      </h1>
       
       <div class="divider-line"></div>
       
-      <p class="scripture">“Therefore what God has joined together, let no one separate.” — Mark 10:9</p>
+      <p class="scripture">&ldquo;Therefore what God has joined together, let no one separate.&rdquo; &mdash; Mark 10:9</p>
       
       <div class="details-box">
-        <div class="event-date">Wednesday, 3 February 2027 · 9:00 AM</div>
+        <div class="event-date">Wednesday, 3 February 2027 &middot; 9:00 AM</div>
         <div class="event-venue">AB Function Hall (AC)</div>
         <div class="event-address">Behind SSGS Degree College, SN Pet, Guntakal</div>
       </div>
@@ -288,10 +318,10 @@ async function generate() {
 </body>
 </html>`;
 
-  // Start temporary local server to serve the HTML
+  // Start temporary local server to serve the HTML as UTF-8
   const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end(htmlContent);
+    res.end(Buffer.from(htmlContent, 'utf-8'));
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
@@ -352,7 +382,7 @@ async function generate() {
   console.log('✓ Capturing screenshot as JPEG...');
   const { data } = await cdp.send('Page.captureScreenshot', {
     format: 'jpeg',
-    quality: 82,
+    quality: 85,
     clip: {
       x: 0,
       y: 0,
@@ -381,7 +411,7 @@ async function generate() {
 
   chromeProc.kill();
   server.close();
-  console.log('🎉 Done! Custom invitation card created successfully from gallery-1.jpg!');
+  console.log('🎉 Done! Custom invitation card created successfully with Champagne font!');
 }
 
 generate().catch(err => {
