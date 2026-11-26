@@ -189,29 +189,27 @@ async function generate() {
   /* Couple Title in Champagne Calligraphy */
   .couple-title {
     font-family: 'Champagne', 'Cormorant Garamond', serif;
-    font-size: 66px;
+    font-size: 70px;
     font-weight: normal;
-    line-height: 1.25;
+    line-height: 1.35;
     display: flex;
     align-items: baseline;
     justify-content: center;
     gap: 18px;
     margin: 2px 0 0;
     white-space: nowrap;
-    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.75));
+    color: #FFF9F0;
+    text-shadow: 0 0 20px rgba(230, 197, 148, 0.45), 0 3px 12px rgba(0, 0, 0, 0.85);
   }
   .couple-title .name {
-    background: linear-gradient(180deg, #FFFFFF 15%, #FAF2E6 65%, #EAD4B4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    letter-spacing: 0.04em;
+    color: #FFF9F0;
+    letter-spacing: 0.03em;
   }
   .couple-title .amp {
     font-family: 'Champagne', 'Cormorant Garamond', serif;
-    font-size: 56px;
+    font-size: 60px;
     color: #E6C594;
-    -webkit-text-fill-color: #E6C594;
-    text-shadow: 0 0 18px rgba(230, 197, 148, 0.6);
+    text-shadow: 0 0 18px rgba(230, 197, 148, 0.7);
   }
 
   .divider-line {
