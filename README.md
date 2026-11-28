@@ -14,8 +14,9 @@ A digital Christian wedding invitation celebrating the Holy Matrimony of **Vasu 
 | **Core Scripture** | *“Therefore what God has joined together, let no one separate.”* — **Mark 10:9** |
 | **Engagement Ceremony** | **4 February 2026** *(Celebrated Milestone)* |
 | **Holy Matrimony Service** | **Wednesday, 3 February 2027 at 9:00 AM**<br>📍 **AB Function Hall (AC)**, Behind SSGS Degree College, SN Pet, Guntakal ([Google Maps](https://maps.app.goo.gl/V26a9HupTv4vn8A28)) |
+| **Wedding Reception** | **Friday, 5 February 2027 at 7:00 PM**<br>📍 **BMM Function Hall**, Proddatur, YSR Kadapa 516360 ([Google Maps](https://maps.app.goo.gl/MpBnr9gvnBw9cXeU8)) |
 | **Family Contacts** | • **General Information:** `+91 8978148996`<br>• **Vasu (Groom):** `+91 9652296062`<br>• **Hoshi (Family):** `+91 6281047922` |
-| **Strict Policies** | Strictly **NO RSVP** forms/buttons · Strictly **NO Thanksgiving service** · Reception details excluded per family preference |
+| **Strict Policies** | Strictly **NO RSVP** forms/buttons · Strictly **NO Thanksgiving service** |
 
 ---
 
@@ -108,6 +109,7 @@ The application features a toggleable dual-palette system with cool undertones (
 
 3. **Wedding Details (`/wedding-details`)**:
    * **Holy Matrimony Service:** 3 February 2027, 9:00 AM at AB Function Hall (AC), Guntakal. Live countdown, Google Maps directions, Add to Calendar, and Order of Service.
+   * **Wedding Reception:** 5 February 2027, 7:00 PM at BMM Function Hall, Proddatur. Live countdown, Google Maps directions, Add to Calendar, and Evening Celebration.
    * Pre-wedding film video player (`wedding.mp4`).
    * Minister of the ceremony card (Rev. A. P. Solomon Vijay Raj).
    * Family contact cards with click-to-call links.
@@ -143,7 +145,7 @@ The codebase includes automated unit, integration, and real-browser CDP test sui
 | `npx tsc --noEmit` | Strict TypeScript 5 static type safety check (`0 errors`). |
 | `node --test tests/config.test.mjs` | Centralized configuration integrity (names, dates, parents, scripture, media). |
 | `node --test tests/mobile-responsive.test.mjs` | Mobile viewport coverage (320px–430px), zero horizontal overflow, touch target size $\ge$ 44px. |
-| `node --test tests/requirements.test.mjs` | Strict business rules: zero RSVP, zero Thanksgiving, zero Reception, navigation routes, scroll locks. |
+| `node --test tests/requirements.test.mjs` | Strict business rules: zero RSVP, zero Thanksgiving, navigation routes, scroll locks. |
 | `node --test tests/server.test.mjs` | Production HTTP server: SPA routing (200 OK), MIME types, HTTP 206 audio streaming, 403 traversal security. |
 | `node --test tests/theme.test.mjs` | Design tokens, color palettes, and CSS custom property verification. |
 | `node tests/e2e-browser.mjs` | Real Headless Chrome DevTools Protocol (CDP) test suite across 6 viewports with **83/83 passing assertions**. |

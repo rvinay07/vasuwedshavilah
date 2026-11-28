@@ -58,6 +58,20 @@ export const weddingConfig = {
         { time: "10:30 AM", text: "Pastoral Blessing & Family Photographs" },
         { time: "11:30 AM", text: "Wedding Feast & Fellowship" }
       ]
+    } as EventDetail,
+
+    reception: {
+      id: "reception",
+      title: "Wedding Reception",
+      eyebrow: "An Evening of Joy & Celebration",
+      date: "2027-02-05T19:00:00",
+      displayDate: "5 February 2027",
+      displayTime: "7:00 PM Onwards",
+      venue: "BMM Function Hall",
+      address: "Proddatur, YSR Kadapa - 516360",
+      mapsUrl: "https://maps.app.goo.gl/MpBnr9gvnBw9cXeU8",
+      calendarUrl: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception+of+VASU+%26+MERCY+HAVILAH&dates=20270205T133000Z/20270205T170000Z&details=Wedding+reception+celebration+of+Vasu+and+Mercy+Havilah.&location=BMM+Function+Hall,+Proddatur,+YSR+Kadapa+-+516360",
+      schedule: []
     } as EventDetail
   },
 
@@ -115,6 +129,14 @@ export const weddingConfig = {
       title: "The Holy Matrimony",
       scripture: "“Therefore what God has joined together, let no one separate.” — Mark 10:9",
       description: "We will exchange our sacred wedding vows before God and family at AB Function Hall (AC), Behind SSGS Degree College, SN Pet, Guntakal at 9:00 AM."
+    },
+    {
+      id: "reception",
+      status: "upcoming",
+      badge: "Upcoming · 5 Feb 2027",
+      title: "Wedding Reception",
+      scripture: "“A cord of three strands is not quickly broken.” — Ecclesiastes 4:12",
+      description: "An evening of praise, delightful fellowship, and joyful celebration with family and friends at BMM Function Hall, Proddatur, YSR Kadapa."
     }
   ] as StoryMilestone[],
 
@@ -178,6 +200,11 @@ export function getWeddingShareMessage(): string {
     `📅 Wednesday, 3 February 2027 at 9:00 AM`,
     `📍 ${weddingConfig.events.ceremony.venue}, ${weddingConfig.events.ceremony.address}`,
     `🗺️ Google Maps: ${weddingConfig.events.ceremony.mapsUrl}`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🎉 WEDDING RECEPTION:`,
+    `📅 Friday, 5 February 2027 at 7:00 PM`,
+    `📍 ${weddingConfig.events.reception.venue}, ${weddingConfig.events.reception.address}`,
+    `🗺️ Google Maps: ${weddingConfig.events.reception.mapsUrl}`,
     `━━━━━━━━━━━━━━━━━━━━`,
     ``,
     `📞 Contacts:`,
